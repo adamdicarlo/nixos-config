@@ -43,6 +43,11 @@ in {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Load the GPU driver in initrd so the LUKS prompt shows on an external
+  # display. Firmware only lights up the internal panel, so without this the
+  # prompt is invisible in clamshell mode.
+  boot.initrd.kernelModules = ["xe"];
+
   # Use latest kernel.
   # boot.kernelPackages = pkgs.linuxPackages_latest;
 

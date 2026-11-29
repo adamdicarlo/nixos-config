@@ -84,6 +84,7 @@ in {
       EZA_MIN_LUMINANCE = "50";
       NH_FLAKE = "/home/adam/nixos-config";
       BEMENU_OPTS = "-H 30 --tb '#6272a4' --tf '#f8f8f2' --fb '#282a36' --ff '#f8f8f2' --nb '#282a36' --nf '#6272a4' --hb '#44475a' --hf '#50fa7b' --sb '#44475a' --sf '#50fa7b' --scb '#282a36' --scf '#ff79c6'";
+      SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/gcr/ssh";
     };
 
     shellAliases = {
@@ -163,12 +164,14 @@ in {
 
   programs.git = {
     enable = true;
+    package = pkgs.git.override {withLibsecret = true;};
 
     settings = {
       branch.autoSetupRebase = "always";
       checkout.guess = true;
       commit.gpgsign = false;
       core.editor = lib.getExe neovimConfigured;
+      credential.helper = "libsecret";
       init.defaultbranch = "main";
       merge.guitool = lib.getExe pkgs.meld;
       #  cmd = ''meld "$LOCAL" "$MERGED" "$REMOTE" --output "$MERGED"'';

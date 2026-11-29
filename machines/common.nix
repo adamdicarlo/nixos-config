@@ -182,6 +182,8 @@ in {
     enable = true;
     settings = {
       AllowAgentForwarding = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
     };
   };
 

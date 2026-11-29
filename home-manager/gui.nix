@@ -145,7 +145,6 @@ in {
       chromium
 
       lact
-      lmstudio
 
       chocolate-doom
       doomseeker
@@ -155,10 +154,9 @@ in {
       zandronum
 
       umu-launcher
-
       lgogdownloader
-      freecad-wayland
-      openscad
+
+      openscad-unstable
     ]);
 
   services.home-manager.autoUpgrade = {

@@ -33,6 +33,8 @@
     WLR_DRM_NO_MODIFIERS = "1";
     XDG_CURRENT_DESKTOP = "sway";
   };
+
+  system = pkgs.stdenv.hostPlatform.system;
 in {
   imports = [inputs.camera-webhook.nixosModules.default];
 
@@ -213,7 +215,7 @@ in {
       enable = true;
       settings = let
         grep = lib.getExe pkgs.gnugrep;
-        wayle = lib.getExe' pkgs.wayle "wayle";
+        wayle = lib.getExe' inputs.wayle.packages.${system}.default "wayle";
       in {
         screencast = {
           exec_before = "${pkgs.writeShellScript "wayle-dnd-on" ''

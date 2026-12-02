@@ -29,6 +29,16 @@
 
   age.secrets.cloudflare_email.file = ../../secrets/cloudflare_email.age;
   age.secrets.cloudflare_api_key.file = ../../secrets/cloudflare_api_key.age;
+
+  # Point sleeping-panda.net at our public IP. On the LAN, AdGuard Home
+  # overrides this to 10.0.0.5 (see ../modules/adguardhome.nix).
+  services.cloudflare-dyndns = {
+    enable = true;
+    apiTokenFile = config.age.secrets.cloudflare_api_key.path;
+    domains = ["sleeping-panda.net"];
+    # Must be DNS-only: Cloudflare's proxy won't carry WireGuard's UDP.
+    proxied = false;
+  };
   security.acme = {
     acceptTerms = true;
     certs."sleeping-panda.net" = {
@@ -53,7 +63,6 @@
         CF_DNS_API_TOKEN_FILE = config.age.secrets.cloudflare_api_key.path;
       };
       domain = "sleeping-panda.net";
-      dnsPropagationCheck = true;
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
       extraDomainNames = ["*.sleeping-panda.net"];

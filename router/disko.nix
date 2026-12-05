@@ -1,11 +1,13 @@
-# GPT + BIOS boot partition (SeaBIOS has no UEFI) + ext4 root.
+# GPT + BIOS boot partition (SeaBIOS has no UEFI) + ext4 root, on the
+# internal 64 GB mSATA SSD (Transcend TS64GMSA230S).
 #
-# TODO: set `device` to the USB stick's /dev/disk/by-id path before installing.
-# Later, when moving to the internal 64 GB mSATA, point it at that instead.
+# The disk is named "ssd" (partition labels disk-ssd-*) so it can never be
+# confused with the original USB-stick install, which uses disk-main-*. That
+# stick is kept as a bootable fallback.
 {
-  disko.devices.disk.main = {
+  disko.devices.disk.ssd = {
     type = "disk";
-    device = "/dev/disk/by-id/usb-SanDisk_Extreme_4C530000150810117003-0:0";
+    device = "/dev/disk/by-id/ata-TS64GMSA230S_H098900360";
     content = {
       type = "gpt";
       partitions = {

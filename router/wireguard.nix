@@ -20,11 +20,11 @@
 #   PersistentKeepalive = 25
 {config, ...}: let
   peers = [
-    # {
-    #   name = "phone";
-    #   publicKey = "...";
-    #   ip = "10.0.1.2";
-    # }
+    {
+      name = "iphone";
+      publicKey = "mGvxSL9omgpAQzJDWtVU6OBObgaIclYvBns7Yrq3aFk=";
+      ip = "10.0.1.2";
+    }
   ];
 in {
   age.secrets.wg-private-key = {

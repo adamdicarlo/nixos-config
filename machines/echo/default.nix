@@ -7,6 +7,7 @@
     ../common.nix
     ../laptop.nix
     ./hardware.nix
+    (import ../modules/roddy-vpn.nix {address = "10.0.1.3";})
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-amd-gen5
   ];
 

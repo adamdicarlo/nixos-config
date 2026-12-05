@@ -25,6 +25,12 @@
       publicKey = "mGvxSL9omgpAQzJDWtVU6OBObgaIclYvBns7Yrq3aFk=";
       ip = "10.0.1.2";
     }
+    {
+      # Client config: ../machines/modules/roddy-vpn.nix
+      name = "echo";
+      publicKey = "KLuml5dlzsX/qQXcXojpoa+vrgt2R5xbHfYoLQAF3TE=";
+      ip = "10.0.1.3";
+    }
   ];
 in {
   age.secrets.wg-private-key = {

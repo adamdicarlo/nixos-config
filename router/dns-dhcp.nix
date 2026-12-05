@@ -83,6 +83,13 @@ in {
         # ...except the WireGuard endpoint, which must resolve to the public
         # IP even when a phone looks it up from home Wi-Fi.
         "@@||vpn.sleeping-panda.net^$dnsrewrite"
+
+        # Miscellaneous overrides
+        "@@||analytics.umami.is^$important"
+        "@@||events.mapbox.com^$important"
+        "@@||portland.pianosale.org^$important"
+        "@@||umami.is^$important"
+        "@@||view.observeinc.com^$important"
       ];
     };
   };

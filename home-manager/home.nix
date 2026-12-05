@@ -54,6 +54,8 @@
 
     hm = "nh home switch --ask";
     nos = "nh os switch --ask";
+
+    roddy = "nh os switch 'git+file:///home/adam/nixos-config?dir=router' -H roddy --target-host adam@10.0.0.1";
   };
 
   neovimConfigured = pkgs.neovim;

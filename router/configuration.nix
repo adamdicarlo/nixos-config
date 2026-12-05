@@ -69,6 +69,29 @@
     uid = 1000;
   };
 
+  # The GX-412TC is slow and has 3.8 GiB of RAM: keep routing, DNS and DHCP
+  # responsive while Nix evaluates/builds (nightly upgrade, deploys).
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
+  nix.settings = {
+    max-jobs = 1;
+    cores = 2;
+  };
+  systemd.services = let
+    protect = {serviceConfig.OOMScoreAdjust = -900;};
+  in {
+    # Evaluation happens in this unit, not the daemon, so deprioritize it too.
+    nixos-upgrade.serviceConfig = {
+      Nice = 19;
+      CPUSchedulingPolicy = "idle";
+      IOSchedulingClass = "idle";
+      OOMScoreAdjust = 500;
+    };
+    adguardhome = protect;
+    dnsmasq = protect;
+    pppd-centurylink = protect;
+  };
+
   services.irqbalance.enable = true;
   services.fstrim.enable = true;
 

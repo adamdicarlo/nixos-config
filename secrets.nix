@@ -5,6 +5,8 @@ let
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICfEJnE9WhKq0zE+italQUTe1aD8i78agvJqxvKiYwQL"
   ];
 
+  roddy = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPj2CikmnUiNKfgQQiyU1bvM7r1C5JFc3iRUWIhPeozz root@roddy";
+
   personalMachines = carbo ++ opti;
   personalUsers = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEbs7eDyOmFy3rZV4zCI6Pz+5srASislwVs36/XcM4sq" # adam@carbo
@@ -18,7 +20,10 @@ let
   ];
 in {
   "secrets/cloudflare_email.age".publicKeys = personalKeys;
-  "secrets/cloudflare_api_key.age".publicKeys = personalKeys;
+  "secrets/cloudflare_api_key.age".publicKeys = [roddy] ++ personalKeys;
+  "secrets/roddy_pppoe_user.age".publicKeys = [roddy] ++ personalKeys;
+  "secrets/roddy_pppoe_secrets.age".publicKeys = [roddy] ++ personalKeys;
+  "secrets/roddy_wg_private_key.age".publicKeys = [roddy] ++ personalKeys;
   "secrets/sabnzbd.ini.age".publicKeys = personalKeys;
 
   "secrets/s1_mgmt_token.age".publicKeys = naryKeys;

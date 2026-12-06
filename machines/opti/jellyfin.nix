@@ -1,4 +1,8 @@
-{config, pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   # https://nixos.wiki/wiki/Jellyfin
   environment.systemPackages = with pkgs; [
     jellyfin

@@ -1,0 +1,71 @@
+--- a/server/plugins/uploader.ts
++++ b/server/plugins/uploader.ts
+@@ -4,6 +4,7 @@
+ import fs from "fs";
+ import fileType from "file-type";
+ import crypto from "crypto";
++import {execFile} from "child_process";
+ import log from "../log";
+ import contentDisposition from "content-disposition";
+ import type {Socket} from "socket.io";
+@@ -132,6 +133,7 @@
+ 	static routeUploadFile(this: void, req: Request, res: Response) {
+ 		let busboyInstance: busboy | null | undefined;
+ 		let uploadUrl: string | URL;
++		let uploadKey: string;
+ 		let randomName: string;
+ 		let destDir: fs.PathLike;
+ 		let destPath: fs.PathLike | null;
+@@ -245,6 +247,7 @@
+ 				},
+ 				filename: string | number | boolean
+ 			) => {
++				uploadKey = `${randomName}/${String(filename)}`;
+ 				uploadUrl = `${randomName}/${encodeURIComponent(filename)}`;
+ 
+ 				if (Config.values.fileUpload.baseUrl) {
+@@ -270,6 +273,7 @@
+ 		);
+ 
+ 		busboyInstance.on("finish", () => {
++			const writer = streamWriter;
+ 			doneCallback();
+ 
+ 			if (!uploadUrl) {
+@@ -277,8 +281,34 @@
+ 			}
+ 
+ 			// upload was done, send the generated file url to the client
+-			res.status(200).json({
+-				url: uploadUrl,
++			const respond = () =>
++				res.status(200).json({
++					url: uploadUrl,
++				});
++
++			// If THELOUNGE_UPLOAD_HOOK is set, run it as `hook <local path> <key>`
++			// once the file is fully on disk, and only hand out the URL if it
++			// succeeds. Used to publish uploads to external storage.
++			const hook = process.env.THELOUNGE_UPLOAD_HOOK;
++
++			if (!hook || !writer) {
++				return respond();
++			}
++
++			writer.on("close", () => {
++				execFile(
++					hook,
++					[String(destPath), uploadKey],
++					{timeout: 120 * 1000},
++					(err, _stdout, stderr) => {
++						if (err) {
++							log.error(`Upload hook failed: ${err.message} ${stderr}`);
++							return abortWithError(Error("Failed to publish upload"));
++						}
++
++						return respond();
++					}
++				);
+ 			});
+ 		});
+ 

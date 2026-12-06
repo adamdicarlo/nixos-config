@@ -25,6 +25,7 @@ in {
   "secrets/roddy_pppoe_secrets.age".publicKeys = [roddy] ++ personalKeys;
   "secrets/roddy_wg_private_key.age".publicKeys = [roddy] ++ personalKeys;
   "secrets/sabnzbd.ini.age".publicKeys = personalKeys;
+  "secrets/thelounge_b2_env.age".publicKeys = personalKeys;
 
   "secrets/s1_mgmt_token.age".publicKeys = naryKeys;
   "secrets/s1_customer_id.age".publicKeys = naryKeys;

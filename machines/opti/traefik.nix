@@ -13,6 +13,7 @@
       (simple "radarr" "http://localhost:7878/")
       (simple "sabnzbd" "http://localhost:8080/")
       (simple "sonarr" "http://localhost:8989/")
+      (simple "thelounge" "http://localhost:9000/")
       {
         router = {
           rule = "Host(`nextcloud-aio.sleeping-panda.net`)";

@@ -5,6 +5,7 @@
     ./hardware.nix
     ./jellyfin.nix
     ./nextcloud.nix
+    ./thelounge.nix
     ./traefik.nix
   ];
 

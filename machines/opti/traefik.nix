@@ -5,13 +5,11 @@
     certDir = config.security.acme.certs."sleeping-panda.net".directory;
 
     routerServerPairs = [
-      (simple "adguardhome" "http://localhost:5300/")
-      (simple "adguardhome2" "http://10.0.0.2:5300/")
+      (simple "adguardhome" "http://10.0.0.1:3000/")
       (simple "bazarr" "http://localhost:6767/")
       (simple "hass" "http://10.0.0.3:8123/")
       (simple "jellyfin" "http://localhost:8096/")
       (simple "jellyseerr" "http://localhost:5055/")
-      (simple "openwrt" "http://10.0.0.1/")
       (simple "radarr" "http://localhost:7878/")
       (simple "sabnzbd" "http://localhost:8080/")
       (simple "sonarr" "http://localhost:8989/")

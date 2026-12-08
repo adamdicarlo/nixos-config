@@ -36,6 +36,16 @@
       }
       {
         router = {
+          rule = "Host(`restic.sleeping-panda.net`)";
+          entryPoints = "websecure";
+          middlewares = ["lan-only"];
+          service = "restic";
+          tls = true;
+        };
+        serverUrl = "http://127.0.0.1:8100/";
+      }
+      {
+        router = {
           rule = "Host(`traefik.sleeping-panda.net`)";
           entryPoints = "websecure";
           service = "api@internal";
@@ -77,6 +87,10 @@
       );
 
     middlewares = {
+      # Home LAN and WireGuard VPN (roddy doesn't NAT VPN traffic).
+      lan-only = {
+        ipAllowList.sourceRange = ["10.0.0.0/24" "10.0.1.0/24"];
+      };
       nextcloud-secure-headers = {
         headers = {
           hostsProxyHeaders = [
@@ -129,6 +143,9 @@
         };
         websecure = {
           address = ":443";
+          # Traefik's 60s default can cut off a restic pack upload over a
+          # slow VPN link.
+          transport.respondingTimeouts.readTimeout = "10m";
         };
       };
       global = {

@@ -2,9 +2,11 @@
   imports = [
     ../common.nix
     ../modules/adguardhome.nix
+    ./backup.nix
     ./hardware.nix
     ./jellyfin.nix
     ./nextcloud.nix
+    ./restic-server.nix
     ./thelounge.nix
     ./traefik.nix
   ];

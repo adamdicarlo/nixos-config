@@ -7,6 +7,8 @@ let
 
   roddy = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPj2CikmnUiNKfgQQiyU1bvM7r1C5JFc3iRUWIhPeozz root@roddy";
 
+  echo = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3gBiTp8Yh+FKP6rfMuWw5buRjFR0KAsqNK66UGXeRj"];
+
   personalMachines = carbo ++ opti;
   personalUsers = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEbs7eDyOmFy3rZV4zCI6Pz+5srASislwVs36/XcM4sq" # adam@carbo
@@ -26,6 +28,14 @@ in {
   "secrets/roddy_wg_private_key.age".publicKeys = [roddy] ++ personalKeys;
   "secrets/sabnzbd.ini.age".publicKeys = personalKeys;
   "secrets/thelounge_b2_env.age".publicKeys = personalKeys;
+
+  "secrets/restic_opti_password.age".publicKeys = personalKeys;
+  "secrets/restic_opti_b2_env.age".publicKeys = personalKeys;
+  "secrets/restic_server_htpasswd.age".publicKeys = personalKeys;
+
+  "secrets/restic_echo_password.age".publicKeys = echo ++ personalUsers;
+  "secrets/restic_echo_b2_env.age".publicKeys = echo ++ personalUsers;
+  "secrets/restic_echo_rest_env.age".publicKeys = echo ++ personalUsers;
 
   "secrets/s1_mgmt_token.age".publicKeys = naryKeys;
   "secrets/s1_customer_id.age".publicKeys = naryKeys;

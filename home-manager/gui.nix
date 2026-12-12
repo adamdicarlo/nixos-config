@@ -135,6 +135,7 @@ in {
       meld
       switcheroo
 
+      obsidian
       onlyoffice-desktopeditors
       opensnitch-ui
       discord

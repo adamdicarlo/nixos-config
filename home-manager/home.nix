@@ -154,7 +154,6 @@ in {
       vscode-langservers-extracted
 
       neovimConfigured
-      obsidian
     ]
     ++ (
       if isWorkMachine

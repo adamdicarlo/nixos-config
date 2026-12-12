@@ -11,8 +11,8 @@
 
   fileManager = pkgs.nautilus;
 
-  isPersonalMachine = hostname == "carbo" || hostname == "echo";
-  isWorkMachine = !isPersonalMachine;
+  isWorkMachine = hostname == "nary";
+  isPersonalMachine = !isWorkMachine;
 
   inherit (pkgs.stdenv.hostPlatform) system;
 

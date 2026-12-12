@@ -7,8 +7,8 @@
   username,
   ...
 }: let
-  isPersonalMachine = hostname == "carbo" || hostname == "echo";
-  isWorkMachine = !isPersonalMachine;
+  isWorkMachine = hostname == "nary";
+  isPersonalMachine = !isWorkMachine;
 
   unfreePackages =
     [

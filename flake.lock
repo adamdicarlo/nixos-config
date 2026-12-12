@@ -60,30 +60,6 @@
         "type": "github"
       }
     },
-    "devbox": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790358492,
-        "narHash": "sha256-4qW4jVBYap1WH3I77fDH8HI0yRJc1EVHzheqQQwClI4=",
-        "owner": "jetify-com",
-        "repo": "devbox",
-        "rev": "ed729044dcdaaa379c3ac98a64efc2d68ba97c76",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jetify-com",
-        "ref": "0.18.4",
-        "repo": "devbox",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -372,32 +348,11 @@
         "type": "github"
       }
     },
-    "openaws-vpn-client": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": [
-          "rust-overlay"
-        ]
-      },
-      "locked": {
-        "lastModified": 1704763914,
-        "narHash": "sha256-fiz7c/9AedI9NlEOZCilCQF8f1EBEPGQLXnKKhjypcA=",
-        "type": "tarball",
-        "url": "https://github.com/adamdicarlo/openaws-vpn-client/archive/6462f1449875bb26d0866644c3687e4a82b0d4c1.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://github.com/adamdicarlo/openaws-vpn-client/archive/6462f1449875bb26d0866644c3687e4a82b0d4c1.tar.gz"
-      }
-    },
     "root": {
       "inputs": {
         "agenix": "agenix",
         "camera-webhook": "camera-webhook",
         "claude-desktop": "claude-desktop",
-        "devbox": "devbox",
         "disko": "disko",
         "drata": "drata",
         "firefox-addons": "firefox-addons",
@@ -411,7 +366,6 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-lib": "nixpkgs-lib",
-        "openaws-vpn-client": "openaws-vpn-client",
         "rust-overlay": "rust-overlay",
         "sentinelone": "sentinelone",
         "systems": "systems",

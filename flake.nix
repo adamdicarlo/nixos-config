@@ -30,11 +30,6 @@
       url = "github:tomsch/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    devbox = {
-      url = "github:jetify-com/devbox/0.18.4";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -67,12 +62,6 @@
     nixpkgs-lib.url = "github:nix-community/nixpkgs.lib";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
-    # openaws-vpn-client and dependency
-    openaws-vpn-client = {
-      url = "https://github.com/adamdicarlo/openaws-vpn-client/archive/6462f1449875bb26d0866644c3687e4a82b0d4c1.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -170,10 +159,6 @@
       "uhk-agent"
       "uhk-udev-rules"
     ];
-    tivUnfreePackages = [
-      "1password"
-      "1password-cli"
-    ];
     naryUnfreePackages = [
       "1password"
       "1password-cli"
@@ -258,46 +243,6 @@
           ./machines/nary/default.nix
         ];
       };
-
-      # By default, NixOS will try to refer the nixosConfiguration with
-      # its hostname. However, the configuration name can also be specified using:
-      #   sudo nixos-rebuild switch --flake /path/to/flakes/directory#<name>
-      tiv = nixpkgs.lib.nixosSystem {
-        # Each parameter in `modules` is a Nix Module, and there is a partial
-        # introduction to it in the nixpkgs manual:
-        #   <https://nixos.org/manual/nixpkgs/unstable/#module-system-introduction>
-        #
-        # A Nix Module can be an attribute set, or a function that
-        # returns an attribute set. By default, if a Nix Module is a
-        # function, this function can only have the following parameters:
-        #
-        # - `lib`: the nixpkgs function library, which provides many
-        #   useful functions for operating on Nix expressions:
-        #   https://nixos.org/manual/nixpkgs/stable/#id-1.4
-        # - `config`: all config options of the current flake, every useful
-        # - `options`: all options defined in all NixOS Modules
-        #   in the current flake
-        # - `pkgs`: a collection of all packages defined in nixpkgs,
-        #   plus a set of functions related to packaging.
-        #   you can assume its default value is
-        #   `nixpkgs.legacyPackages."${system}"` for now.
-        #   can be customed by `nixpkgs.pkgs` option.
-        # - `modulesPath`: the default path of nixpkgs's modules folder,
-        #   used to import some extra modules from nixpkgs.
-        #   this parameter is rarely used,
-        #   you can ignore it for now.
-        #
-        # Only these parameters can be passed by default.
-        # If you need to pass other parameters, you must use `specialArgs`.
-        specialArgs = {
-          inherit inputs;
-        };
-        modules = [
-          (nixpkgsConfigModule tivUnfreePackages)
-          inputs.agenix.nixosModules.default
-          ./machines/tiv/default.nix
-        ];
-      };
     };
 
     homeConfigurations = let
@@ -331,7 +276,6 @@
       {}
       // mkHome "adam" "oddsy" []
       // mkHome "adam" "opti" []
-      // mkHome "adam" "tiv" [./home-manager/gui.nix ./home-manager/adaptiv.nix]
       // mkHome "adam" "nary" [./home-manager/gui.nix ./home-manager/modules/meetings]
       // mkHome "adam" "carbo" [./home-manager/gui.nix]
       // mkHome "adam" "echo" [./home-manager/gui.nix];

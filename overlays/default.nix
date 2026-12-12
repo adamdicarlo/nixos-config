@@ -1,11 +1,4 @@
 {inputs, ...}: [
-  (final: prev: let
-    inherit (prev.stdenv.hostPlatform) system;
-  in {
-    openvpn = inputs.openaws-vpn-client.outputs.packages.${system}.openvpn;
-    openaws-vpn-client = inputs.openaws-vpn-client.outputs.packages.${system}.openaws-vpn-client;
-  })
-
   (final: prev: {
     amp-desktop = final.callPackage ../pkgs/amp-desktop/package.nix {};
     linear-desktop = final.callPackage ../pkgs/linear-desktop/package.nix {electron = final.electron_44;};

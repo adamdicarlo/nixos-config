@@ -118,7 +118,7 @@ in {
     b2 =
       common "b2"
       // {
-        repository = "s3:https://${b2Endpoint}/echo-laptop-backups";
+        repository = "s3:https://${b2Endpoint}/echo-laptop-backup";
         environmentFile = config.age.secrets.restic_echo_b2_env.path;
         pruneOpts = ["--keep-daily 7" "--keep-weekly 4" "--keep-monthly 6"];
         checkOpts = ["--read-data-subset=1%"];

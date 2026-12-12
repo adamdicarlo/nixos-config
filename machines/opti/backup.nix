@@ -78,7 +78,7 @@ in {
     b2 =
       common
       // {
-        repository = "s3:https://${b2Endpoint}/opti-server-backups";
+        repository = "s3:https://${b2Endpoint}/opti-server-backup";
         environmentFile = config.age.secrets.restic_opti_b2_env.path;
         paths = ["/mnt/slab/services"] ++ rootDiskPaths;
         backupPrepareCommand = ''

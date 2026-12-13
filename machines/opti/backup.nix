@@ -92,9 +92,9 @@ in {
         pruneOpts = ["--keep-daily 7" "--keep-weekly 5" "--keep-monthly 12"];
         checkOpts = ["--read-data-subset=1%"];
         timerConfig = {
-          OnCalendar = "03:30";
+          OnCalendar = "01:30";
           Persistent = true;
-          RandomizedDelaySec = "20m";
+          RandomizedDelaySec = "10m";
         };
       };
 
@@ -111,7 +111,7 @@ in {
         pruneOpts = ["--keep-daily 14" "--keep-weekly 8" "--keep-monthly 12"];
         checkOpts = ["--read-data-subset=5%"];
         timerConfig = {
-          OnCalendar = "02:30";
+          OnCalendar = "00:30";
           Persistent = true;
         };
       };

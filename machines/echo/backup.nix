@@ -22,13 +22,16 @@
   exclude = [
     # Nextcloud client folder; its data is backed up on opti.
     "${home}/Sync"
+    "${home}/Local"
 
     # Caches and trash
     "${home}/.bun/install/cache"
     "${home}/.cache"
-    "${home}/.cargo/git"
-    "${home}/.cargo/registry"
+    "${home}/.cargo"
     "${home}/.local/share/Trash"
+    "${home}/.local/share/claude"
+    "${home}/.local/share/mise"
+    "${home}/.local/share/pipx"
     "${home}/.local/share/pnpm"
     "${home}/.nix-portable"
     "${home}/.npm"

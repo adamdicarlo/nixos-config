@@ -27,7 +27,7 @@ fi
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 wg genkey >"$d/key"
-server_pub=$(AGENIX_RULES="$git_root/secrets.nix" agenix -d "$git_root/secrets/roddy_wg_private_key.age" | wg pubkey)
+server_pub=$(AGENIX_RULES="$git_root/agenix-rules.nix" agenix -d "$git_root/secrets/roddy_wg_private_key.age" | wg pubkey)
 cat >"$d/$name.conf" <<EOF
 [Interface]
 PrivateKey = $(cat "$d/key")

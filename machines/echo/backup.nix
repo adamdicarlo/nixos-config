@@ -28,20 +28,29 @@
     "${home}/.bun/install/cache"
     "${home}/.cache"
     "${home}/.cargo"
+    "${home}/.config/Claude/claude-code"
+    "${home}/.config/Slack/Cache"
+    "${home}/.elm"
+    "${home}/.lamdera"
     "${home}/.local/share/Trash"
     "${home}/.local/share/claude"
     "${home}/.local/share/mise"
     "${home}/.local/share/pipx"
     "${home}/.local/share/pnpm"
+    "${home}/.mozilla/firefox/*/storage"
     "${home}/.nix-portable"
     "${home}/.npm"
+    "${home}/.zen/*/storage"
+    "${home}/.zoom"
     "${home}/go/pkg/mod"
 
     # Games, Wine/Proton prefixes, and downloadable models
     "${home}/Games"
     "${home}/.lmstudio/models"
     "${home}/.local/share/Steam"
+    "${home}/.local/share/claude"
     "${home}/.local/share/doomseeker"
+    "${home}/.local/share/flatpak"
     "${home}/.local/share/umu"
     "${home}/.wine"
     "${home}/.wine32"
@@ -138,4 +147,16 @@ in {
   # Skip runs on battery; the timer fires again later.
   systemd.services.restic-backups-opti.unitConfig.ConditionACPower = true;
   systemd.services.restic-backups-b2.unitConfig.ConditionACPower = true;
+
+  # inhibitsSleep runs `systemd-inhibit --what=sleep --mode=block` as adam.
+  # polkit only allows that without a prompt from an active login session,
+  # and a system service has none, so allow it explicitly.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.freedesktop.login1.inhibit-block-sleep" &&
+          subject.user == "adam") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
 }

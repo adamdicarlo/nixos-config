@@ -16,7 +16,7 @@
     ];
     # Only meaningful for channel-based installs; warns with flakes.
     upgrade = false;
-    dates = "03:30";
+    dates = "Wed, 04:30";
     randomizedDelaySec = "30min";
     persistent = true;
     # Reboots only when the kernel/initrd/systemd changed, and only in this

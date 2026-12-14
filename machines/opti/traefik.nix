@@ -22,7 +22,10 @@
           service = "nextcloud-aio";
           tls = true;
         };
-        serverUrl = "http://localhost:8000/";
+        # The AIO mastercontainer only serves its interface over HTTPS (container
+        # port 8080, published as 8192), with a self-signed certificate.
+        serverUrl = "https://localhost:8192/";
+        serversTransport = "insecure-skip-verify";
       }
       {
         router = {
@@ -75,7 +78,13 @@
           service: {
             name = service.router.service;
             value = {
-              loadBalancer.servers = [{url = service.serverUrl;}];
+              loadBalancer =
+                {servers = [{url = service.serverUrl;}];}
+                // (
+                  if service ? serversTransport
+                  then {inherit (service) serversTransport;}
+                  else {}
+                );
             };
           }
         )
@@ -118,6 +127,7 @@
     dynamicConfigOptions = {
       http = {
         inherit middlewares routers services;
+        serversTransports.insecure-skip-verify.insecureSkipVerify = true;
       };
       tls = {
         certificates = [

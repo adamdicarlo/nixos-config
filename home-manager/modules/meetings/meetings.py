@@ -159,7 +159,11 @@ def cmd_check(_args):
             [
                 "systemd-run", "--user", "--collect", "--quiet",
                 # The wrapper, not sys.argv[0], so the overlay gets its GI env.
-                f"--unit={unit}", os.environ.get("MEETINGS_SELF", sys.argv[0]),
+                f"--unit={unit}",
+                # Closing the overlay right after Join ends the unit; don't
+                # take the just-spawned xdg-open (or browser) down with it.
+                "--property=KillMode=process",
+                os.environ.get("MEETINGS_SELF", sys.argv[0]),
                 "alert",
                 "--title", event["title"], "--start", event["start"],
                 "--url", event["url"],

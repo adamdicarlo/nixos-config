@@ -1,7 +1,6 @@
 {config, ...}: {
   imports = [
     ../common.nix
-    ../modules/adguardhome.nix
     ../modules/backup-alerts.nix
     ./backup.nix
     ./hardware.nix

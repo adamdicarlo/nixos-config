@@ -6,6 +6,7 @@
   imports = [
     ../common.nix
     ../laptop.nix
+    ../modules/backup-alerts.nix
     ./backup.nix
     ./hardware.nix
     (import ../modules/roddy-vpn.nix {address = "10.0.1.3";})

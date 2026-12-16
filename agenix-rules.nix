@@ -37,6 +37,11 @@ in {
   "secrets/restic_echo_b2_env.age".publicKeys = echo ++ personalUsers;
   "secrets/restic_echo_rest_env.age".publicKeys = echo ++ personalUsers;
 
+  "secrets/fastmail_smtp_password.age".publicKeys = echo ++ personalKeys;
+  "secrets/alert_user_email.age".publicKeys = echo ++ personalKeys;
+  "secrets/alert_sender_email.age".publicKeys = echo ++ personalKeys;
+  "secrets/alert_recipient_email.age".publicKeys = echo ++ personalKeys;
+
   "secrets/s1_mgmt_token.age".publicKeys = naryKeys;
   "secrets/s1_customer_id.age".publicKeys = naryKeys;
 }

@@ -30,7 +30,7 @@
         }
       ];
     };
-    nameservers = ["10.0.0.5"];
+    nameservers = ["10.0.0.1"];
     useDHCP = false;
 
     # Open ports in the firewall.

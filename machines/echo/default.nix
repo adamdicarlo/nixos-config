@@ -5,6 +5,7 @@
 }: {
   imports = [
     ../common.nix
+    ../modules/local-cache.nix
     ../laptop.nix
     ../modules/backup-alerts.nix
     ./backup.nix

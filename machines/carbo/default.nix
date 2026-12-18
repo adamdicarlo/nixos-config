@@ -5,6 +5,7 @@
 }: {
   imports = [
     ../common.nix
+    ../modules/local-cache.nix
     ../laptop.nix
     ./disko.nix
     ./hardware.nix

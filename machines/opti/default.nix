@@ -1,6 +1,7 @@
 {config, ...}: {
   imports = [
     ../common.nix
+    ../modules/local-cache.nix
     ../modules/backup-alerts.nix
     ./backup.nix
     ./hardware.nix

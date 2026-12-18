@@ -33,6 +33,7 @@
 in {
   imports = [
     ../common.nix
+    ../modules/local-cache.nix
     ../laptop.nix
     ./hardware.nix
     inputs.nixos-hardware.nixosModules.system76

@@ -42,6 +42,10 @@ in {
 
           iifname "br-lan" oifname "pppoe-wan" ether saddr @local_only reject with icmpx admin-prohibited
           iifname "br-lan" oifname { "pppoe-wan", "wg0" } accept
+          # Keep VPN clients off oddsy's Nix cache: pulling through our upload
+          # is slower than going to cache.nixos.org directly. A reset makes
+          # Nix give up on it instantly.
+          iifname "wg0" ip daddr 10.0.0.2 tcp dport 8501 reject with tcp reset
           iifname "wg0" oifname { "br-lan", "pppoe-wan" } accept
         }
 

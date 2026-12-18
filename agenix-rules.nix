@@ -7,6 +7,8 @@ let
 
   roddy = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPj2CikmnUiNKfgQQiyU1bvM7r1C5JFc3iRUWIhPeozz root@roddy";
 
+  oddsy = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHO8tDscK+QGgKQkhqjDdUwrjbwTkKEPNKHuh/LpPdwx root@oddsy"];
+
   echo = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3gBiTp8Yh+FKP6rfMuWw5buRjFR0KAsqNK66UGXeRj"];
 
   personalMachines = carbo ++ opti;
@@ -41,6 +43,8 @@ in {
   "secrets/alert_user_email.age".publicKeys = echo ++ personalKeys;
   "secrets/alert_sender_email.age".publicKeys = echo ++ personalKeys;
   "secrets/alert_recipient_email.age".publicKeys = echo ++ personalKeys;
+
+  "secrets/ncps_signing_key.age".publicKeys = oddsy ++ personalUsers;
 
   "secrets/s1_mgmt_token.age".publicKeys = naryKeys;
   "secrets/s1_customer_id.age".publicKeys = naryKeys;

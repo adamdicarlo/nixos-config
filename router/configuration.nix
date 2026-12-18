@@ -13,6 +13,7 @@
     ./wireguard.nix
     ./ddns.nix
     ./auto-upgrade.nix
+    ../machines/modules/local-cache.nix
   ];
 
   networking.hostName = "roddy";

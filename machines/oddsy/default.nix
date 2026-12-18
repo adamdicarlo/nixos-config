@@ -6,6 +6,7 @@
     ../common.nix
     ./hardware.nix
     ./disk-config.nix
+    ./ncps.nix
   ];
 
   boot.loader = {

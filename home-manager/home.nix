@@ -129,7 +129,7 @@ in {
       any-nix-shell
 
       # https://nina.asha.software/
-      inputs.nina.outputs.packages.${system}.default
+      # inputs.nina.outputs.packages.${system}.default
 
       # dev
       claude-code

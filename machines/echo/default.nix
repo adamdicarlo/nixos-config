@@ -36,25 +36,27 @@
   services.lact.enable = true;
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    loader = {
+      efi.canTouchEfiVariables = true;
+      systemd-boot.enable = true;
+    };
+    initrd.luks.devices."luks-a86e090b-8f6a-43ee-a9df-262ffa193a88".device = "/dev/disk/by-uuid/a86e090b-8f6a-43ee-a9df-262ffa193a88";
+    kernelParams = [
+      # Prevent display from freezing, which apparently started happening in Linux 6.12.
+      # https://gitlab.freedesktop.org/drm/amd/-/issues/4498
+      # https://community.frame.work/t/ryzen-ai-linux-mint-22-cinnamon-freezing-after-july-31st-package-updates/73948/18
+      # https://forum.endeavouros.com/t/howto-mitigate-gfx-crash-lockup-apparent-freeze-with-amdgpu/73082
+      # https://www.reddit.com/r/framework/comments/1qdfc75/comment/nzutni9/
+      # Also used in https://github.com/NixOS/nixos-hardware/blob/master/common/cpu/amd/pstate.nix
+      "amd_pstate=active"
 
-  boot.initrd.luks.devices."luks-a86e090b-8f6a-43ee-a9df-262ffa193a88".device = "/dev/disk/by-uuid/a86e090b-8f6a-43ee-a9df-262ffa193a88";
+      # Try 0x10. Try removing all params.
+      "amdgpu.dcdebugmask=0x12"
+    ];
+  };
+
   networking.hostName = "echo";
-
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
-  boot.kernelParams = [
-    # Prevent display from freezing, which apparently started happening in Linux 6.12.
-    # https://gitlab.freedesktop.org/drm/amd/-/issues/4498
-    # https://community.frame.work/t/ryzen-ai-linux-mint-22-cinnamon-freezing-after-july-31st-package-updates/73948/18
-    # https://forum.endeavouros.com/t/howto-mitigate-gfx-crash-lockup-apparent-freeze-with-amdgpu/73082
-    # https://www.reddit.com/r/framework/comments/1qdfc75/comment/nzutni9/
-    # Also used in https://github.com/NixOS/nixos-hardware/blob/master/common/cpu/amd/pstate.nix
-    "amd_pstate=active"
-
-    # Try 0x10. Try removing all params.
-    "amdgpu.dcdebugmask=0x12"
-  ];
 
   # Configure keymap in X11
   services.xserver.xkb = {

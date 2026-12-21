@@ -28,6 +28,7 @@ in {
     nixPath = ["nixpkgs=${inputs.nixpkgs.outPath}"];
   };
 
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.kernel.sysctl = {
     # Increase the number of inotify watchers.
     # Note that inotify watches consume 1kB on 64-bit machines.

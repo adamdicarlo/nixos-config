@@ -23,6 +23,7 @@
 in {
   imports =
     [
+      inputs.compass.homeManagerModules.default
       ./modules/kanshi.nix
       ./modules/bambu-studio.nix
     ]
@@ -90,7 +91,6 @@ in {
       # Wayland, GUI stuff
       bemenu
       chayang
-      cliphist
       dragon-drop
       drm_info
       fuzzel
@@ -219,6 +219,11 @@ in {
       program_options.file_manager = fileManager;
       notifications.timeout = 3;
     };
+  };
+
+  programs.compass = {
+    enable = true;
+    systemd.enable = true;
   };
 
   programs.swaylock = {
@@ -547,8 +552,8 @@ in {
           "${modifier}+s" = "exec ~/bin/grim-swappy.sh";
           "${modifier}+Shift+s" = "exec ~/bin/wf-record-area.sh";
           "${modifier}+Shift+f" = "exec ${lib.getExe fileManager}";
-          "${modifier}+y" = "exec pkill wofi || cliphist list | wofi -dmenu | cliphist decode | wl-copy";
-          "${modifier}+m" = "exec pkill wofi || wofi-emoji";
+          "${modifier}+y" = "exec compass cmd launch commands:clipboard-history";
+          "${modifier}+m" = "exec compass cmd launch commands:search-emojis";
 
           "--locked XF86AudioRaiseVolume" = "exec ${wayle} audio output-volume +5";
           "--locked XF86AudioLowerVolume" = "exec ${wayle} audio output-volume -5";
@@ -557,7 +562,7 @@ in {
           "--locked XF86MonBrightnessDown" = "exec ${brightnessctl} set -5%";
         };
 
-      menu = lib.getExe pkgs.fuzzel;
+      menu = "${lib.getExe inputs.compass.packages."${system}".compass} toggle";
 
       output = {
         "*".bg = "${wallpaper} fill";

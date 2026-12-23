@@ -30,6 +30,11 @@
       url = "github:tomsch/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    compass = {
+      url = "github:tuna-os/compass";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.crane.inputs.nixpkgs.follows = "nixpkgs";
+    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -205,6 +210,7 @@
             "steam-run"
           ])
           inputs.agenix.nixosModules.default
+          inputs.compass.nixosModules.default
           inputs.disko.nixosModules.disko
           ./machines/echo/default.nix
         ];
@@ -240,6 +246,7 @@
         modules = [
           (nixpkgsConfigModule naryUnfreePackages)
           inputs.agenix.nixosModules.default
+          inputs.compass.nixosModules.default
           ./machines/nary/default.nix
         ];
       };
@@ -253,7 +260,9 @@
 
       mkHome = username: hostname: extras: let
         modules =
-          [./home-manager/home.nix]
+          [
+            ./home-manager/home.nix
+          ]
           ++ extras;
       in {
         "${username}@${hostname}" = home-manager.lib.homeManagerConfiguration {

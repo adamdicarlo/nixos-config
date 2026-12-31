@@ -7,6 +7,7 @@
     ./hardware.nix
     ./jellyfin.nix
     ./lurker.nix
+    ./lurker-previews.nix
     ./nextcloud.nix
     ./restic-server.nix
     ./traefik.nix

@@ -30,8 +30,8 @@ in {
   systemd.services.lurker = {
     description = "Lurker IRC client and bouncer";
     wantedBy = ["multi-user.target"];
-    wants = ["network-online.target"];
-    after = ["network-online.target"];
+    wants = ["network-online.target" "lurker-previews.service"];
+    after = ["network-online.target" "lurker-previews.service"];
 
     environment = {
       NODE_ENV = "production";
@@ -49,6 +49,12 @@ in {
       WEBAUTHN_ORIGIN = origin;
 
       VAPID_SUBJECT = "mailto:contact@sleeping-panda.net";
+
+      # Link previews (./lurker-previews.nix). Each user still turns them on
+      # under Settings → Chat. The local cache in /var/lib/lurker/preview-cache
+      # (2 GiB max) saves re-fetching images and is required for video posters.
+      LURKER_PREVIEWS_URL = "http://10.98.0.2:8030";
+      LURKER_PREVIEW_CACHE_MODE = "local";
     };
 
     serviceConfig = {

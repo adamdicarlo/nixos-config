@@ -69,6 +69,7 @@
     # Covered by lurkerDumpDir instead.
     "/var/lib/lurker/lurker.db*"
     "/var/lib/lurker/tmp"
+    "/var/lib/lurker/preview-cache"
   ];
 
   common = {

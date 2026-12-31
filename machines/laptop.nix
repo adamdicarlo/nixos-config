@@ -201,7 +201,25 @@ in {
     extraPortals = with pkgs; [
       xdg-desktop-portal-wlr
       xdg-desktop-portal-gtk
+      # GlobalShortcuts for sway (runtime `bindsym` over sway IPC); see
+      # https://github.com/emersion/xdg-desktop-portal-wlr/issues/240
+      xdg-desktop-portal-gpui
     ];
+    # gpui.portal claims nearly every interface with UseIn=sway, so pin it to
+    # GlobalShortcuts only. This merges into the sway-portals.conf that
+    # programs.sway already generates (default=gtk, ScreenCast/Screenshot=wlr).
+    # Interfaces gtk doesn't implement would otherwise fall back to gpui via
+    # UseIn, so keep those unhandled, as they were before gpui was added.
+    config.sway =
+      {"org.freedesktop.impl.portal.GlobalShortcuts" = "gpui";}
+      // lib.genAttrs (map (i: "org.freedesktop.impl.portal.${i}") [
+        "Background"
+        "Clipboard"
+        "InputCapture"
+        "RemoteDesktop"
+        "Secret"
+        "Usb"
+      ]) (_: "none");
     wlr = {
       enable = true;
       settings = let
@@ -223,7 +241,7 @@ in {
             fi
           ''}";
           chooser_type = "dmenu";
-          chooser_cmd = lib.getExe pkgs.bemenu;
+          chooser_cmd = "${lib.getExe inputs.compass.packages.${system}.default} dmenu";
         };
       };
     };

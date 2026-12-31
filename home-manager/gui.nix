@@ -16,6 +16,8 @@
 
   inherit (pkgs.stdenv.hostPlatform) system;
 
+  compass = lib.getExe config.programs.compass.package;
+
   wallpaper =
     if isPersonalMachine
     then ./wallpaper/pexels-andy-vu-3484061.jpg
@@ -223,7 +225,33 @@ in {
 
   programs.compass = {
     enable = true;
-    systemd.enable = true;
+    package = inputs.compass.packages.${system}.default;
+  };
+
+  # The module's own unit is named compass.service, but xdg-desktop-portal
+  # (>= 1.20) identifies unsandboxed apps by their systemd unit name
+  # (app-[<launcher>-]<AppID>[@<RANDOM>].service, with a matching
+  # <AppID>.desktop) and refuses GlobalShortcuts calls without an app id
+  # ("An app id is required"). compass doesn't call
+  # org.freedesktop.host.portal.Registry.Register itself, so run the same unit
+  # under a name the portal can parse.
+  systemd.user.services."app-org.tunaos.compass" = let
+    target = config.wayland.systemd.target;
+  in {
+    Unit = {
+      Description = "Compass launcher";
+      Documentation = ["https://github.com/tuna-os/compass"];
+      After = [target];
+      Requires = ["dbus.socket"];
+      PartOf = [target];
+    };
+    Service = {
+      Type = "simple";
+      ExecStart = "${compass} start --hidden";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+    Install.WantedBy = [target];
   };
 
   programs.swaylock = {
@@ -537,8 +565,13 @@ in {
           "${modifier}+s" = "exec ~/bin/grim-swappy.sh";
           "${modifier}+Shift+s" = "exec ~/bin/wf-record-area.sh";
           "${modifier}+Shift+f" = "exec ${lib.getExe fileManager}";
-          "${modifier}+y" = "exec compass cmd launch commands:clipboard-history";
-          "${modifier}+m" = "exec compass cmd launch commands:search-emojis";
+          "${modifier}+y" = "exec ${compass} cmd launch commands:clipboard-history";
+          "${modifier}+m" = "exec ${compass} cmd launch commands:search-emojis";
+          "${modifier}+d" = "focus mode_toggle";
+
+          # "space" must be all lowercase here to prevent home-manager from
+          # creating its default binding for mod+space (which would conflict).
+          "${modifier}+space" = "exec ${compass} toggle";
 
           "--locked XF86AudioRaiseVolume" = "exec ${wayle} audio output-volume +5";
           "--locked XF86AudioLowerVolume" = "exec ${wayle} audio output-volume -5";
@@ -547,7 +580,7 @@ in {
           "--locked XF86MonBrightnessDown" = "exec ${brightnessctl} set -5%";
         };
 
-      menu = "${lib.getExe inputs.compass.packages."${system}".compass} toggle";
+      menu = null;
 
       output = {
         "*".bg = "${wallpaper} fill";

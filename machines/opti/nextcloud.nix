@@ -1,7 +1,11 @@
 {pkgs, ...}: let
   compose = pkgs.lib.getExe' pkgs.docker-compose "docker-compose";
 in {
-  virtualisation.docker.enable = true;
+  virtualisation = {
+    docker.enable = true;
+    containers.ociSeccompBpfHook.enable = true;
+  };
+
   environment.systemPackages = [pkgs.docker-compose];
 
   systemd.services.nextcloud-aio = {

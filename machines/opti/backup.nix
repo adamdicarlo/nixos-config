@@ -55,8 +55,6 @@
     "/var/lib/private/AdGuardHome"
     "/var/lib/sabnzbd"
     "/var/lib/lurker"
-    # Retired; kept until its history is imported into Lurker.
-    "/var/lib/thelounge"
     "/var/lib/traefik"
   ];
 
@@ -68,7 +66,6 @@
     "/mnt/slab/services/*/logs"
     "/mnt/slab/services/*/MediaCover"
     "/mnt/slab/services/nextcloud/appdata_*/preview"
-    "/var/lib/thelounge/storage"
     # Covered by lurkerDumpDir instead.
     "/var/lib/lurker/lurker.db*"
     "/var/lib/lurker/tmp"

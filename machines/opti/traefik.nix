@@ -10,10 +10,10 @@
       (simple "hass" "http://10.0.0.3:8123/")
       (simple "jellyfin" "http://localhost:8096/")
       (simple "jellyseerr" "http://localhost:5055/")
+      (simple "lurker" "http://localhost:8015/")
       (simple "radarr" "http://localhost:7878/")
       (simple "sabnzbd" "http://localhost:8080/")
       (simple "sonarr" "http://localhost:8989/")
-      (simple "thelounge" "http://localhost:9000/")
       {
         router = {
           rule = "Host(`nextcloud-aio.sleeping-panda.net`)";

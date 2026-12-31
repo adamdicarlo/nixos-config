@@ -1,6 +1,7 @@
 {inputs, ...}: [
   (final: prev: {
     amp-desktop = final.callPackage ../pkgs/amp-desktop/package.nix {};
+    lurker = final.callPackage ../pkgs/lurker/package.nix {};
     linear-desktop = final.callPackage ../pkgs/linear-desktop/package.nix {electron = final.electron_44;};
     xdg-desktop-portal-gpui = final.callPackage ../pkgs/xdg-desktop-portal-gpui/package.nix {};
   })

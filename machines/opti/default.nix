@@ -6,9 +6,9 @@
     ./backup.nix
     ./hardware.nix
     ./jellyfin.nix
+    ./lurker.nix
     ./nextcloud.nix
     ./restic-server.nix
-    ./thelounge.nix
     ./traefik.nix
   ];
 

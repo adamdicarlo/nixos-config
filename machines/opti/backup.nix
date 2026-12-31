@@ -31,6 +31,15 @@
     mv ${dumpDir}/nextcloud.sql.tmp ${dumpDir}/nextcloud.sql
   '';
 
+  # Lurker's DB is in WAL mode, so copying the files could catch it mid-write.
+  # sqlite's online backup is consistent without stopping Lurker.
+  lurkerDumpDir = "/var/backup/lurker";
+  dumpLurkerDb = ''
+    ${lib.getExe pkgs.sqlite} -readonly /var/lib/lurker/lurker.db \
+      ".backup ${lurkerDumpDir}/lurker.db.tmp"
+    mv ${lurkerDumpDir}/lurker.db.tmp ${lurkerDumpDir}/lurker.db
+  '';
+
   # State on the NVMe root disk.
   rootDiskPaths = [
     "/srv/nextcloud"
@@ -39,11 +48,14 @@
     # /var/www/html: config.php (instanceid, passwordsalt, secret) and apps.
     "/var/lib/docker/volumes/nextcloud_aio_nextcloud"
     dumpDir
+    lurkerDumpDir
     "/var/lib/acme"
     "/var/lib/bazarr"
     "/var/lib/jellyseerr"
     "/var/lib/private/AdGuardHome"
     "/var/lib/sabnzbd"
+    "/var/lib/lurker"
+    # Retired; kept until its history is imported into Lurker.
     "/var/lib/thelounge"
     "/var/lib/traefik"
   ];
@@ -57,6 +69,9 @@
     "/mnt/slab/services/*/MediaCover"
     "/mnt/slab/services/nextcloud/appdata_*/preview"
     "/var/lib/thelounge/storage"
+    # Covered by lurkerDumpDir instead.
+    "/var/lib/lurker/lurker.db*"
+    "/var/lib/lurker/tmp"
   ];
 
   common = {
@@ -72,6 +87,7 @@ in {
 
   systemd.tmpfiles.rules = [
     "d ${dumpDir} 0700 root root - -"
+    "d ${lurkerDumpDir} 0700 root root - -"
   ];
 
   services.restic.backups = {
@@ -86,6 +102,7 @@ in {
           set -euo pipefail
           ${occ} maintenance:mode --on
           ${dumpNextcloudDb}
+          ${dumpLurkerDb}
         '';
         # Runs as ExecStopPost, so also after a failed backup.
         backupCleanupCommand = "${occ} maintenance:mode --off";
@@ -107,6 +124,7 @@ in {
           #!${pkgs.runtimeShell}
           set -euo pipefail
           ${dumpNextcloudDb}
+          ${dumpLurkerDb}
         '';
         pruneOpts = ["--keep-daily 14" "--keep-weekly 8" "--keep-monthly 12"];
         checkOpts = ["--read-data-subset=5%"];
